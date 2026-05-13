@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulacro Avanzado de Lógica Matemática</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#020617,#0f172a,#1e293b);
+    color:white;
+    min-height:100vh;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    color:#facc15;
+    font-size:2.8rem;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:40px;
+    color:#cbd5e1;
+    font-size:1.1rem;
+}
+
+.quiz-container{
+    max-width:1150px;
+    margin:auto;
+}
+
+.question-card{
+    background:rgba(30,41,59,0.95);
+    border:1px solid rgba(250,204,21,0.2);
+    border-radius:22px;
+    padding:30px;
+    margin-bottom:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    transition:0.35s;
+}
+
+.question-card:hover{
+    transform:translateY(-6px);
+}
+
+.question-title{
+    color:#38bdf8;
+    font-size:1.45rem;
+    margin-bottom:18px;
+    font-weight:bold;
+}
+
+p{
+    line-height:1.9;
+    text-align:justify;
+    margin-bottom:18px;
+    color:#e2e8f0;
+}
+
+.option{
+    display:block;
+    background:#334155;
+    padding:16px;
+    margin:12px 0;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    border:1px solid transparent;
+}
+
+.option:hover{
+    background:#475569;
+    border-color:#facc15;
+}
+
+input[type="radio"]{
+    margin-right:10px;
+}
+
+button{
+    margin-top:18px;
+    padding:14px 25px;
+    border:none;
+    border-radius:12px;
+    background:#facc15;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#eab308;
+}
+
+.result{
+    margin-top:18px;
+    padding:18px;
+    border-radius:12px;
+    display:none;
+    line-height:1.8;
+}
+
+.correct{
+    background:#14532d;
+}
+
+.incorrect{
+    background:#7f1d1d;
+}
+</style>
+</head>
+<body>
+
+<h1>Simulacro Avanzado de Lógica Matemática</h1>
+<div class="subtitle">Razonamiento Cuantitativo - Nivel Complejo</div>
+
+<div class="quiz-container">
+
+<!-- P1 -->
+<div class="question-card">
+<div class="question-title">1. Análisis de Secuencias Recursivas</div>
+<p>
+Un sistema computacional diseñado para generar secuencias numéricas mediante algoritmos recursivos produce la siguiente sucesión:
+4, 9, 19, 39, 79...
+
+Los ingenieros encargados del análisis identifican que cada término se construye a partir de una operación aplicada al término inmediatamente anterior, manteniendo una transformación constante que involucra multiplicación y ajuste aditivo.
+
+Si la estructura lógica del algoritmo no presenta alteraciones y continúa operando bajo la misma regla matemática, determine cuál será el siguiente término de la secuencia.
+</p>
+
+<label class="option"><input type="radio" name="q1" value="A">A. 157</label>
+<label class="option"><input type="radio" name="q1" value="B">B. 159</label>
+<label class="option"><input type="radio" name="q1" value="C">C. 161</label>
+<label class="option"><input type="radio" name="q1" value="D">D. 163</label>
+
+<button onclick="checkAnswer('q1','B','r1','La relación entre términos consiste en multiplicar el valor anterior por 2 y posteriormente sumar 1. Esto puede verificarse observando que 4×2+1=9, 9×2+1=19, 19×2+1=39 y así sucesivamente. Aplicando la misma regla al último término: 79×2+1=159.')">Verificar</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- P2 -->
+<div class="question-card">
+<div class="question-title">2. Probabilidad Condicional Avanzada</div>
+<p>
+En una institución universitaria se realiza un estudio estadístico sobre los estudiantes matriculados en áreas científicas.
+
+Los resultados indican que el 55% de los estudiantes cursa matemáticas avanzadas, el 40% cursa física teórica, y un 25% pertenece simultáneamente a ambos programas académicos.
+
+Si se selecciona aleatoriamente un estudiante y se conoce de antemano que está inscrito en matemáticas avanzadas, determine la probabilidad de que también curse física teórica.
+</p>
+
+<label class="option"><input type="radio" name="q2" value="A">A. 40%</label>
+<label class="option"><input type="radio" name="q2" value="B">B. 25%</label>
+<label class="option"><input type="radio" name="q2" value="C">C. 50%</label>
+<label class="option"><input type="radio" name="q2" value="D">D. 45.45%</label>
+
+<button onclick="checkAnswer('q2','D','r2','Se utiliza probabilidad condicional. La fórmula es P(F|M)=P(F∩M)/P(M). Sustituyendo: 0.25 ÷ 0.55 = 0.4545. Expresado en porcentaje corresponde a 45.45%. Esto representa la probabilidad de cursar física sabiendo previamente que el estudiante pertenece al grupo de matemáticas.')">Verificar</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- P3 -->
+<div class="question-card">
+<div class="question-title">3. Inferencia Lógica Formal</div>
+<p>
+Considere las siguientes proposiciones matemáticas:
+
+- Todo número divisible entre 8 es necesariamente divisible entre 4.
+- Todo número divisible entre 4 es necesariamente divisible entre 2.
+- Existen números divisibles entre 2 que poseen propiedades especiales dentro de la teoría de números.
+
+A partir del encadenamiento lógico de estas afirmaciones y aplicando transitividad deductiva, determine cuál conclusión puede establecerse con certeza absoluta.
+</p>
+
+<label class="option"><input type="radio" name="q3" value="A">A. Todo número divisible entre 8 es divisible entre 2</label>
+<label class="option"><input type="radio" name="q3" value="B">B. Todo número divisible entre 2 es divisible entre 8</label>
+<label class="option"><input type="radio" name="q3" value="C">C. Ningún número divisible entre 4 es divisible entre 2</label>
+<label class="option"><input type="radio" name="q3" value="D">D. Algunos divisibles entre 2 son divisibles entre 8</label>
+
+<button onclick="checkAnswer('q3','A','r3','La transitividad lógica indica que si todo número divisible entre 8 también es divisible entre 4, y a su vez todo número divisible entre 4 es divisible entre 2, entonces necesariamente cualquier número divisible entre 8 también deberá ser divisible entre 2.')">Verificar</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- P4 -->
+<div class="question-card">
+<div class="question-title">4. Optimización y Proporcionalidad Inversa</div>
+<p>
+Una empresa de ingeniería civil asigna equipos de trabajo bajo un modelo de productividad constante.
+
+Se sabe que 12 operarios, trabajando al mismo ritmo y sin interrupciones, logran completar una obra en 18 días.
+
+Por razones contractuales, la empresa recibe una modificación en el cronograma y debe finalizar la obra en exactamente 8 días, manteniendo idéntica eficiencia por trabajador.
+
+Determine cuántos operarios deben incorporarse para satisfacer esta nueva condición.
+</p>
+
+<label class="option"><input type="radio" name="q4" value="A">A. 24</label>
+<label class="option"><input type="radio" name="q4" value="B">B. 25</label>
+<label class="option"><input type="radio" name="q4" value="C">C. 27</label>
+<label class="option"><input type="radio" name="q4" value="D">D. 30</label>
+
+<button onclick="checkAnswer('q4','C','r4','Se calcula primero el trabajo total requerido: 12×18=216 jornales. Como la obra debe completarse en 8 días, se divide 216 entre 8, obteniendo 27 operarios. Esta es una aplicación clásica de proporcionalidad inversa.')">Verificar</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- P5 -->
+<div class="question-card">
+<div class="question-title">5. Deducción Combinatoria</div>
+<p>
+En un laboratorio de clasificación experimental se distribuyen 36 fichas entre tres contenedores denominados A, B y C.
+
+Las restricciones del sistema indican:
+
+- El contenedor B posee exactamente el doble de fichas que C.
+- El contenedor A contiene 6 fichas más que B.
+- La suma total de fichas almacenadas es 36.
+
+Con base en estas condiciones simultáneas, determine cuál distribución satisface rigurosamente todos los criterios.
+</p>
+
+<label class="option"><input type="radio" name="q5" value="A">A. A=16, B=10, C=5</label>
+<label class="option"><input type="radio" name="q5" value="B">B. A=18, B=12, C=6</label>
+<label class="option"><input type="radio" name="q5" value="C">C. A=14, B=14, C=7</label>
+<label class="option"><input type="radio" name="q5" value="D">D. A=20, B=8, C=4</label>
+
+<button onclick="checkAnswer('q5','B','r5','Si C=6, entonces B debe ser el doble: 12. Como A tiene 6 más que B, A=18. Verificando el total: 18+12+6=36. Todas las condiciones se satisfacen simultáneamente, por lo que esta distribución es la única correcta.')">Verificar</button>
+<div id="r5" class="result"></div>
+</div>
+
+</div>
+
+<script>
+function checkAnswer(questionName, correctAnswer, resultId, explanation){
+let options=document.getElementsByName(questionName);
+let selected=null;
+
+for(let option of options){
+if(option.checked){selected=option.value; break;}
+}
+
+let result=document.getElementById(resultId);
+
+if(!selected){
+result.style.display="block";
+result.className="result incorrect";
+result.innerHTML="Debe seleccionar una opción antes de verificar.";
+return;
+}
+
+if(selected===correctAnswer){
+result.className="result correct";
+result.innerHTML="<strong>Respuesta correcta</strong><br><br>"+explanation;
+}else{
+result.className="result incorrect";
+result.innerHTML="<strong>Respuesta incorrecta</strong><br><br>La opción correcta es: <strong>"+correctAnswer+"</strong><br><br>"+explanation;
+}
+
+result.style.display="block";
+}
+</script>
+
+</body>
+</html>
